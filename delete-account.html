@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Διαγραφή Λογαριασμού — Farmagram</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --ink: #052e16;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #052e16;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(5, 46, 22, 0.06);
+    }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    h2 { margin: 22px 0 8px; font-size: 1.05rem; }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 20px; margin: 6px 0 14px; }
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+    .danger-box {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: #e2e8f0; color: var(--ink); }
+    .status {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: pre-wrap;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e293b;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Διαγραφή Λογαριασμού — Farmagram</h1>
+    <p>
+      Εφαρμογή: <strong>Farmagram</strong> (<code>io.github.luminarysrc.farmagram</code>).
+      Μπορείτε να διαγράψετε τον λογαριασμό σας είτε απευθείας μέσα από την εφαρμογή
+      (<strong>Προφίλ → Διαγραφή λογαριασμού</strong>) είτε μέσω αυτής της σελίδας.
+    </p>
+
+    <h2>Τι διαγράφεται και τι τηρείται</h2>
+    <ul>
+      <li><strong>Διαγράφεται οριστικά:</strong> Ο λογαριασμός σύνδεσης (Auth user), τα στοιχεία προφίλ χρήστη και τα συνδεδεμένα δεδομένα λογαριασμού που διαγράφονται μέσω της διαδικασίας διαγραφής.</li>
+      <li><strong>Περιεχόμενο / συναλλαγές:</strong> Ορισμένα στοιχεία (όπως δημοσιεύσεις, αγγελίες ή υποχρεώσεις ασφάλειας/συμμόρφωσης) ενδέχεται να διαγράφονται ή να ανωνυμοποιούνται/διατηρούνται προσωρινά μόνο εφόσον απαιτείται από τεχνικούς ή νομοθετικούς λόγους.</li>
+      <li><strong>Χρόνος ολοκλήρωσης:</strong> Η διαγραφή λογαριασμού εκτελείται άμεσα μόλις επιβεβαιωθεί το αίτημα.</li>
+    </ul>
+
+    <div class="box">
+      <h2>Άμεση διαγραφή λογαριασμού μέσω Supabase</h2>
+      <p>
+        Συμπληρώστε τα στοιχεία σύνδεσης του λογαριασμού σας για επαλήθευση κωδικού και οριστική διαγραφή
+        μέσω της συνάρτησης <code>delete_my_account</code>.
+      </p>
+
+      <label for="sbUrl">Supabase Project URL (προαιρετικό αν έχει οριστεί στο script)</label>
+      <input id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+
+      <label for="sbKey">Supabase Anon Key (προαιρετικό αν έχει οριστεί στο script)</label>
+      <input id="sbKey" type="text" placeholder="eyJhbGciOi..." />
+
+      <label for="userEmail">Email λογαριασμού</label>
+      <input id="userEmail" type="email" autocomplete="email" placeholder="name@example.com" />
+
+      <label for="userPassword">Κωδικός πρόσβασης</label>
+      <div class="row" style="gap: 8px; margin-bottom: 12px;">
+        <input id="userPassword" type="password" autocomplete="current-password" placeholder="Ο κωδικός σας" style="margin-bottom: 0; flex: 1;" />
+        <button type="button" class="btn-ghost" id="togglePwdBtn">Εμφάνιση</button>
+      </div>
+
+      <label for="confirmPhrase">Γράψτε <code>ΔΙΑΓΡΑΦΗ</code> για επιβεβαίωση</label>
+      <input id="confirmPhrase" type="text" placeholder="ΔΙΑΓΡΑΦΗ" />
+
+      <div class="danger-box">
+        <p style="margin: 0 0 10px; color: #7f1d1d; font-weight: 600;">
+          Προσοχή: Η διαγραφή λογαριασμού είναι οριστική και δεν μπορεί να αναιρεθεί.
+        </p>
+        <div class="row">
+          <button type="button" class="btn-danger" id="deleteBtn">Οριστική διαγραφή λογαριασμού</button>
+          <button type="button" class="btn-ghost" id="mailtoBtn">Αίτημα μέσω email</button>
+        </div>
+        <div id="statusMsg" class="status" role="status"></div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // Μπορείς να συμπληρώσεις εδώ σταθερά το URL και το anon key για παραγωγή:
+    const DEFAULT_SUPABASE_URL = "";
+    const DEFAULT_SUPABASE_ANON_KEY = "";
+    const SUPPORT_EMAIL = "support@farmagram.gr";
+
+    const sbUrlInput = document.getElementById("sbUrl");
+    const sbKeyInput = document.getElementById("sbKey");
+    const emailInput = document.getElementById("userEmail");
+    const pwdInput = document.getElementById("userPassword");
+    const confirmInput = document.getElementById("confirmPhrase");
+    const togglePwdBtn = document.getElementById("togglePwdBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const mailtoBtn = document.getElementById("mailtoBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    if (DEFAULT_SUPABASE_URL) sbUrlInput.value = DEFAULT_SUPABASE_URL;
+    if (DEFAULT_SUPABASE_ANON_KEY) sbKeyInput.value = DEFAULT_SUPABASE_ANON_KEY;
+
+    togglePwdBtn.addEventListener("click", () => {
+      const isPwd = pwdInput.type === "password";
+      pwdInput.type = isPwd ? "text" : "password";
+      togglePwdBtn.textContent = isPwd ? "Απόκρυψη" : "Εμφάνιση";
+    });
+
+    mailtoBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      const subject = encodeURIComponent("Αίτημα Διαγραφής Λογαριασμού — Farmagram");
+      const body = encodeURIComponent(
+        `Παρακαλώ για τη διαγραφή του λογαριασμού μου στο Farmagram.\nEmail λογαριασμού: ${email || "[συμπληρώστε email]"}\n`
+      );
+      window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+    });
+
+    deleteBtn.addEventListener("click", async () => {
+      const url = (sbUrlInput.value || DEFAULT_SUPABASE_URL).trim();
+      const key = (sbKeyInput.value || DEFAULT_SUPABASE_ANON_KEY).trim();
+      const email = emailInput.value.trim();
+      const password = pwdInput.value;
+      const phrase = confirmInput.value.trim();
+
+      if (!url || !key) {
+        statusMsg.textContent = "Συμπλήρωσε το Supabase Project URL και το Anon Key (ή όρισέ τα στον κώδικα).";
+        return;
+      }
+      if (!email || !password) {
+        statusMsg.textContent = "Συμπλήρωσε email και κωδικό πρόσβασης.";
+        return;
+      }
+      if (phrase !== "ΔΙΑΓΡΑΦΗ") {
+        statusMsg.textContent = "Γράψε ακριβώς ΔΙΑΓΡΑΦΗ στο πεδίο επιβεβαίωσης.";
+        return;
+      }
+
+      deleteBtn.disabled = true;
+      statusMsg.textContent = "Γίνεται έλεγχος στοιχείων και διαγραφή...";
+
+      try {
+        const supabase = createClient(url, key);
+        const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
+        if (signInError) {
+          statusMsg.textContent = `Αποτυχία σύνδεσης/επαλήθευσης: ${signInError.message}`;
+          deleteBtn.disabled = false;
+          return;
+        }
+
+        const { error: rpcError } = await supabase.rpc("delete_my_account");
+        if (rpcError) {
+          statusMsg.textContent = `Σφάλμα κατά τη διαγραφή: ${rpcError.message}`;
+          deleteBtn.disabled = false;
+          return;
+        }
+
+        await supabase.auth.signOut();
+        pwdInput.value = "";
+        confirmInput.value = "";
+        statusMsg.textContent = "Ο λογαριασμός σου διαγράφηκε οριστικά.";
+      } catch (err) {
+        statusMsg.textContent = `Απροσδόκητο σφάλμα: ${err?.message || err}`;
+      } finally {
+        deleteBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
