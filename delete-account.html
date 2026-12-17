@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Διαγραφή Λογαριασμού — Farmagram</title>
+  <title>Διαγραφή Λογαριασμού — Farmgram</title>
   <style>
     :root {
       --bg: #f4f7f4;
@@ -103,9 +103,9 @@
 </head>
 <body>
   <main class="wrap">
-    <h1>Διαγραφή Λογαριασμού — Farmagram</h1>
+    <h1>Διαγραφή Λογαριασμού — Farmgram</h1>
     <p>
-      Εφαρμογή: <strong>Farmagram</strong> (<code>io.github.luminarysrc.farmagram</code>).
+      Εφαρμογή: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>).
       Μπορείτε να διαγράψετε τον λογαριασμό σας είτε απευθείας μέσα από την εφαρμογή
       (<strong>Προφίλ → Διαγραφή λογαριασμού</strong>) είτε μέσω αυτής της σελίδας.
     </p>
@@ -184,9 +184,9 @@
 
     mailtoBtn.addEventListener("click", () => {
       const email = emailInput.value.trim();
-      const subject = encodeURIComponent("Αίτημα Διαγραφής Λογαριασμού — Farmagram");
+      const subject = encodeURIComponent("Αίτημα Διαγραφής Λογαριασμού — Farmgram");
       const body = encodeURIComponent(
-        `Παρακαλώ για τη διαγραφή του λογαριασμού μου στο Farmagram.\nEmail λογαριασμού: ${email || "[συμπληρώστε email]"}\n`
+        `Παρακαλώ για τη διαγραφή του λογαριασμού μου στο Farmgram.\nEmail λογαριασμού: ${email || "[συμπληρώστε email]"}\n`
       );
       window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
     });
