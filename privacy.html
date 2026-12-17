@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Πολιτική Απορρήτου — Farmagram</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --card: #ffffff;
+      --ink: #052e16;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #052e16;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(5, 46, 22, 0.06);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    h2 { margin: 22px 0 8px; font-size: 1.08rem; color: var(--ink); }
+    p, li { color: var(--muted); font-size: 0.95rem; }
+    ul { padding-left: 20px; margin: 6px 0 12px; }
+    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    .note {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 0.92rem;
+    }
+    a { color: var(--accent); font-weight: 700; }
+    code {
+      background: #eef2ff;
+      color: #1e293b;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Πολιτική Απορρήτου — Farmagram</h1>
+    <div class="meta">
+      Εφαρμογή: <strong>Farmagram</strong> (<code>io.github.luminarysrc.farmagram</code>) · Τελευταία ενημέρωση: Δεκέμβριος 2026
+    </div>
+
+    <p>
+      Η παρούσα Πολιτική Απορρήτου περιγράφει ποια δεδομένα συλλέγει και πώς τα χρησιμοποιεί η εφαρμογή
+      <strong>Farmagram</strong>, ώστε να γνωρίζετε τα δικαιώματά σας και να συμμορφωνόμαστε με τις απαιτήσεις
+      του Google Play Store.
+    </p>
+
+    <h2>1. Δεδομένα που συλλέγουμε</h2>
+    <ul>
+      <li><strong>Στοιχεία λογαριασμού:</strong> Email, κωδικός πρόσβασης (διαχειρίζεται με ασφάλεια μέσω κρυπτογράφησης από το Supabase Auth) και όνομα εμφάνισης στο προφίλ.</li>
+      <li><strong>Περιεχόμενο που δημιουργείτε:</strong> Δημοσιεύσεις και σχόλια στις <em>Ανταποκρίσεις</em>, καταχωρίσεις στις <em>Αγγελίες</em>, αναφορές/τιμές παραγωγού και μηνύματα μεταξύ μελών.</li>
+      <li><strong>Τοποθεσία (GPS):</strong> Χρησιμοποιείται προαιρετικά (κατόπιν άδειας συσκευής) για τη χαρτογράφηση αγροτεμαχίων, την εμφάνιση τοπικών ανταποκρίσεων/τιμών και την πρόγνωση καιρού ψεκασμού.</li>
+      <li><strong>Κάμερα &amp; Φωτογραφίες:</strong> Χρησιμοποιούνται μόνο όταν επιλέγετε να επισυνάψετε φωτογραφία σε ανταπόκριση, αγγελία ή προφίλ.</li>
+    </ul>
+
+    <h2>2. Πώς χρησιμοποιούμε τα δεδομένα</h2>
+    <ul>
+      <li>Για τη δημιουργία, πιστοποίηση και διαχείριση του λογαριασμού σας.</li>
+      <li>Για την παροχή των λειτουργιών της εφαρμογής (<em>Ανταποκρίσεις</em>, <em>Αγγελίες</em>, <em>Τιμές Παραγωγού</em>, <em>Αγροτεμάχια &amp; Καιρός Ψεκασμού</em>).</li>
+      <li>Για την ασφάλεια της κοινότητας και την αποτροπή καταχρηστικής χρήσης.</li>
+    </ul>
+
+    <h2>3. Κοινοποίηση &amp; Τρίτοι Πάροχοι</h2>
+    <p>
+      Τα δεδομένα αποθηκεύονται με ασφαλή σύνδεση HTTPS στην υποδομή <strong>Supabase</strong>.
+      Δεν πωλούμε και δεν ενοικιάζουμε τα προσωπικά σας δεδομένα σε τρίτους.
+    </p>
+
+    <h2>4. Διαγραφή Λογαριασμού &amp; Δεδομένων</h2>
+    <p>
+      Μπορείτε να διαγράψετε οριστικά τον λογαριασμό σας ανά πάσα στιγμή:
+    </p>
+    <ul>
+      <li><strong>Μέσα από την εφαρμογή:</strong> <em>Προφίλ → Διαγραφή λογαριασμού</em> (με επιβεβαίωση κωδικού πρόσβασης).</li>
+      <li><strong>Μέσω ιστού (εκτός εφαρμογής):</strong>
+        <a href="https://arouraiosjh.github.io/farmagram-legal/delete-account.html">https://arouraiosjh.github.io/farmagram-legal/delete-account.html</a>
+      </li>
+    </ul>
+
+    <h2>5. Επικοινωνία</h2>
+    <div class="note">
+      Για οποιαδήποτε ερώτηση σχετικά με τα προσωπικά σας δεδομένα ή την πολιτική απορρήτου,
+      επικοινωνήστε στο: <strong>support@farmagram.gr</strong>
+    </div>
+  </main>
+</body>
+</html>
