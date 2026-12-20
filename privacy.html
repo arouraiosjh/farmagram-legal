@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Πολιτική Απορρήτου — Farmgram</title>
+  <title>Πολιτική Απορρήτου — Farmgram / Privacy Policy</title>
   <style>
     :root {
       --bg: #f4f7f4;
@@ -11,7 +11,8 @@
       --ink: #052e16;
       --muted: #475569;
       --border: #cbd5e1;
-      --accent: #052e16;
+      --accent: #166534;
+      --pill-bg: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -19,23 +20,53 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.62;
       padding: 24px 16px;
     }
     .wrap {
-      max-width: 720px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px 24px;
-      box-shadow: 0 10px 30px rgba(5, 46, 22, 0.06);
+      box-shadow: 0 12px 32px rgba(5, 46, 22, 0.07);
     }
-    h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    h2 { margin: 22px 0 8px; font-size: 1.08rem; color: var(--ink); }
-    p, li { color: var(--muted); font-size: 0.95rem; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    h2 { margin: 22px 0 8px; font-size: 1.06rem; color: var(--ink); }
+    p, li { color: var(--muted); font-size: 0.94rem; }
     ul { padding-left: 20px; margin: 6px 0 12px; }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+    li + li { margin-top: 6px; }
+    .meta { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
     .note {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -43,6 +74,7 @@
       padding: 14px 16px;
       margin-top: 18px;
       font-size: 0.92rem;
+      color: var(--ink);
     }
     a { color: var(--accent); font-weight: 700; }
     code {
@@ -52,58 +84,225 @@
       border-radius: 6px;
       font-size: 0.85em;
     }
+    [data-lang-section="en"] { display: none; }
+    html[data-active-lang="en"] [data-lang-section="el"] { display: none; }
+    html[data-active-lang="en"] [data-lang-section="en"] { display: block; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>Πολιτική Απορρήτου — Farmgram</h1>
-    <div class="meta">
-      Εφαρμογή: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>) · Τελευταία ενημέρωση: Δεκέμβριος 2026
+    <div class="topbar">
+      <div>
+        <h1 data-lang-section="el">Πολιτική Απορρήτου — Farmgram</h1>
+        <h1 data-lang-section="en">Privacy Policy — Farmgram</h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnEl">ΕΛ</button>
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+      </div>
     </div>
 
-    <p>
-      Η παρούσα Πολιτική Απορρήτου περιγράφει ποια δεδομένα συλλέγει και πώς τα χρησιμοποιεί η εφαρμογή
-      <strong>Farmgram</strong>, ώστε να γνωρίζετε τα δικαιώματά σας και να συμμορφωνόμαστε με τις απαιτήσεις
-      του Google Play Store.
-    </p>
+    <!-- GREEK SECTION -->
+    <section data-lang-section="el">
+      <div class="meta">
+        Εφαρμογή: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>) · Τελευταία ενημέρωση: Δεκέμβριος 2026
+      </div>
 
-    <h2>1. Δεδομένα που συλλέγουμε</h2>
-    <ul>
-      <li><strong>Στοιχεία λογαριασμού:</strong> Email, κωδικός πρόσβασης (διαχειρίζεται με ασφάλεια μέσω κρυπτογράφησης από το Supabase Auth) και όνομα εμφάνισης στο προφίλ.</li>
-      <li><strong>Περιεχόμενο που δημιουργείτε:</strong> Δημοσιεύσεις και σχόλια στις <em>Ανταποκρίσεις</em>, καταχωρίσεις στις <em>Αγγελίες</em>, αναφορές/τιμές παραγωγού και μηνύματα μεταξύ μελών.</li>
-      <li><strong>Τοποθεσία (GPS):</strong> Χρησιμοποιείται προαιρετικά (κατόπιν άδειας συσκευής) για τη χαρτογράφηση αγροτεμαχίων, την εμφάνιση τοπικών ανταποκρίσεων/τιμών και την πρόγνωση καιρού ψεκασμού.</li>
-      <li><strong>Κάμερα &amp; Φωτογραφίες:</strong> Χρησιμοποιούνται μόνο όταν επιλέγετε να επισυνάψετε φωτογραφία σε ανταπόκριση, αγγελία ή προφίλ.</li>
-    </ul>
+      <p>
+        Η παρούσα Πολιτική Απορρήτου εξηγεί ποια δεδομένα συλλέγει, αποθηκεύει και επεξεργάζεται η εφαρμογή
+        <strong>Farmgram</strong>, για ποιους σκοπούς τα χρησιμοποιεί και ποια είναι τα δικαιώματά σας σύμφωνα με τον Γενικό Κανονισμό Προστασίας Δεδομένων (GDPR) και τις πολιτικές του Google Play Store.
+      </p>
 
-    <h2>2. Πώς χρησιμοποιούμε τα δεδομένα</h2>
-    <ul>
-      <li>Για τη δημιουργία, πιστοποίηση και διαχείριση του λογαριασμού σας.</li>
-      <li>Για την παροχή των λειτουργιών της εφαρμογής (<em>Ανταποκρίσεις</em>, <em>Αγγελίες</em>, <em>Τιμές Παραγωγού</em>, <em>Αγροτεμάχια &amp; Καιρός Ψεκασμού</em>).</li>
-      <li>Για την ασφάλεια της κοινότητας και την αποτροπή καταχρηστικής χρήσης.</li>
-    </ul>
+      <h2>1. Δεδομένα που συλλέγουμε</h2>
+      <ul>
+        <li>
+          <strong>Στοιχεία λογαριασμού &amp; προφίλ:</strong> Email, κρυπτογραφημένος κωδικός πρόσβασης (μέσω Supabase Auth), όνομα εμφάνισης, ρόλος/ιδιότητα, επιλεγμένος νομός, τομείς καλλιέργειας/δραστηριότητας, κατάσταση πλάνου (<code>is_pro</code>, <code>founding_member</code>, <code>pro_until</code>), καθώς και — προαιρετικά εφόσον τα συμπληρώσετε — τηλέφωνο επικοινωνίας, βιογραφικό και φωτογραφία προφίλ.
+        </li>
+        <li>
+          <strong>Περιεχόμενο κοινότητας &amp; αξιοπιστία:</strong> Δημοσιεύσεις, φωτογραφίες και σχόλια στις <em>Ανταποκρίσεις</em>, καταχωρίσεις στις <em>Τιμές Παραγωγού</em>, <em>Αγγελίες</em>, <em>Συνεταιρισμοί</em> και <em>Ειδικοί</em>, επιβεβαιώσεις, αμφισβητήσεις και ο <em>Δείκτης Αξιοπιστίας</em> του λογαριασμού σας.
+        </li>
+        <li>
+          <strong>Ιδιωτικά μηνύματα, αποκλεισμοί &amp; αναφορές:</strong> Μηνύματα κειμένου και συνημμένες εικόνες που ανταλλάσσετε με άλλα μέλη στον <em>Messenger</em>, ρυθμίσεις αποκλεισμού χρηστών και αναφορές καταχρηστικού περιεχομένου για την ασφάλεια της κοινότητας.
+        </li>
+        <li>
+          <strong>Εργαλεία Παραγωγού &amp; εξαγωγές:</strong> Δεδομένα που καταχωρείτε για τη διαχείριση της εκμετάλλευσής σας: <em>Αγροτεμάχια / Κτηματολόγιο</em> (συντεταγμένες, πολύγωνα χάρτη, έκταση), <em>Ημερολόγιο Ψεκασμών</em>, <em>Οικονομικό Βιβλίο</em> (έσοδα/έξοδα) και <em>Εργατικό Δυναμικό</em> (ονόματα/ρόλοι εργατών και πληρωμές που καταχωρείτε εσείς). Για τα στοιχεία τρίτων εργαζομένων που καταχωρείτε ή εξάγετε (CSV/PDF), υπεύθυνος επεξεργασίας είστε εσείς.
+        </li>
+        <li>
+          <strong>Αιτήματα προβολής επαγγελματιών (B2B):</strong> Επωνυμία/ονοματεπώνυμο, ειδικότητα, νομός, τηλέφωνο επικοινωνίας και σημειώσεις, όταν υποβάλλετε αίτημα προβολής στην ενότητα <em>Ειδικοί</em>.
+        </li>
+        <li>
+          <strong>Αναγνωριστικό ειδοποιήσεων συσκευής (Push Token):</strong> Όταν ενεργοποιείτε τις ειδοποιήσεις, συλλέγουμε το Push Token της συσκευής (Firebase Cloud Messaging) και τις προτιμήσεις ειδοποιήσεων (παγετός, ψεκασμοί, τιμές-στόχοι, επιδοτήσεις, μηνύματα).
+        </li>
+        <li>
+          <strong>Τοποθεσία (GPS):</strong> Χρησιμοποιείται προαιρετικά και μόνο κατόπιν δικής σας άδειας για εντοπισμό νομού, μέτρηση αγροτεμαχίων, κοντινούς ειδικούς/συνεταιρισμούς και τοπική πρόγνωση καιρού ψεκασμού.
+        </li>
+        <li>
+          <strong>Κάμερα &amp; Φωτογραφίες:</strong> Χρησιμοποιούνται μόνο όταν επιλέγετε να τραβήξετε ή να επισυνάψετε φωτογραφία σε προφίλ, ανταπόκριση, τιμή, αγγελία ή μήνυμα.
+        </li>
+      </ul>
 
-    <h2>3. Κοινοποίηση &amp; Τρίτοι Πάροχοι</h2>
-    <p>
-      Τα δεδομένα αποθηκεύονται με ασφαλή σύνδεση HTTPS στην υποδομή <strong>Supabase</strong>.
-      Δεν πωλούμε και δεν ενοικιάζουμε τα προσωπικά σας δεδομένα σε τρίτους.
-    </p>
+      <h2>2. Πώς χρησιμοποιούμε τα δεδομένα</h2>
+      <ul>
+        <li>Για τη δημιουργία, πιστοποίηση, συγχρονισμό μεταξύ συσκευών και ασφάλεια του λογαριασμού σας.</li>
+        <li>Για την παροχή όλων των λειτουργιών της εφαρμογής (<em>Ανταποκρίσεις</em>, <em>Τιμές</em>, <em>Αγγελίες</em>, <em>Επιδοτήσεις</em>, <em>Συνεταιρισμοί</em>, <em>Ειδικοί</em>, <em>Μηνύματα</em>, <em>Εργαλεία Παραγωγού</em>).</li>
+        <li>Για την αποστολή ειδοποιήσεων push που έχετε επιλέξει να λαμβάνετε.</li>
+        <li>Για την επικοινωνία σχετικά με αιτήματα προβολής επαγγελματιών (B2B) και την πρόληψη απάτης ή κατάχρησης.</li>
+      </ul>
 
-    <h2>4. Διαγραφή Λογαριασμού &amp; Δεδομένων</h2>
-    <p>
-      Μπορείτε να διαγράψετε οριστικά τον λογαριασμό σας ανά πάσα στιγμή:
-    </p>
-    <ul>
-      <li><strong>Μέσα από την εφαρμογή:</strong> <em>Προφίλ → Διαγραφή λογαριασμού</em> (με επιβεβαίωση κωδικού πρόσβασης).</li>
-      <li><strong>Μέσω ιστού (εκτός εφαρμογής):</strong>
-        <a href="https://arouraiosjh.github.io/farmagram-legal/delete-account.html">https://arouraiosjh.github.io/farmagram-legal/delete-account.html</a>
-      </li>
-    </ul>
+      <h2>3. Αποθήκευση, τοπικά δεδομένα &amp; διάρκεια τήρησης</h2>
+      <p>
+        Τα δεδομένα συγχρονίζονται μέσω κρυπτογραφημένης σύνδεσης HTTPS με την υποδομή <strong>Supabase</strong>.
+        Μέρος των προτιμήσεων, η ουρά εκτός σύνδεσης (offline queue) και τυχόν αντίγραφα ασφαλείας (backups JSON/CSV/PDF)
+        αποθηκεύονται τοπικά στη συσκευή σας έως ότου τα διαγράψετε ή απεγκαταστήσετε την εφαρμογή.
+        Διατηρούμε τα δεδομένα λογαριασμού για όσο διάστημα διατηρείτε ενεργό λογαριασμό.
+      </p>
 
-    <h2>5. Επικοινωνία</h2>
-    <div class="note">
-      Για οποιαδήποτε ερώτηση σχετικά με τα προσωπικά σας δεδομένα ή την πολιτική απορρήτου,
-      επικοινωνήστε στο: <strong>farmgram@proton.me</strong>
-    </div>
+      <h2>4. Κοινοποίηση &amp; τρίτοι πάροχοι υπηρεσιών</h2>
+      <p>
+        <strong>Δεν πωλούμε και δεν ενοικιάζουμε τα προσωπικά σας δεδομένα σε τρίτους</strong> και δεν τα χρησιμοποιούμε για διαφημιστική στόχευση τρίτων.
+        Για τη λειτουργία της εφαρμογής χρησιμοποιούνται οι εξής τεχνικοί πάροχοι / εξωτερικές υπηρεσίες:
+      </p>
+      <ul>
+        <li><strong>Supabase:</strong> Αυθεντικοποίηση χρηστών, βάση δεδομένων (PostgreSQL με Row Level Security) και αποθήκευση εικόνων.</li>
+        <li><strong>Google Firebase Cloud Messaging (FCM):</strong> Παράδοση ειδοποιήσεων push σε συσκευές Android.</li>
+        <li><strong>Open-Meteo:</strong> Ανάκτηση μετεωρολογικών προγνώσεων με βάση νομό ή γεωγραφικές συντεταγμένες.</li>
+        <li><strong>OpenStreetMap / Overpass API:</strong> Εμφάνιση χαρτών και αναζήτηση δημόσιων σημείων γεωπόνων και κτηνιάτρων.</li>
+        <li><strong>Εξωτερικοί σύνδεσμοι:</strong> Σύνδεσμοι πλοήγησης (Google Maps) ή επίσημων φορέων επιδοτήσεων ανοίγουν σε εξωτερικό πρόγραμμα περιήγησης με τους όρους του εκάστοτε παρόχου.</li>
+      </ul>
+
+      <h2>5. Τα δικαιώματά σας (GDPR) &amp; διαχείριση αδειών</h2>
+      <ul>
+        <li>Μπορείτε να επεξεργάζεστε τα στοιχεία σας από το <em>Προφίλ → Στοιχεία &amp; Λογαριασμός</em> και να εξάγετε αντίγραφο των καταχωρίσεών σας από τα εργαλεία εξαγωγής (Backup / CSV / PDF).</li>
+        <li>Μπορείτε ανά πάσα στιγμή να ανακαλέσετε άδειες (Τοποθεσία, Κάμερα, Ειδοποιήσεις) από τις ρυθμίσεις της συσκευής σας Android.</li>
+        <li>Έχετε δικαίωμα πρόσβασης, διόρθωσης, περιορισμού, φορητότητας και διαγραφής των δεδομένων σας.</li>
+      </ul>
+
+      <h2>6. Διαγραφή λογαριασμού &amp; δεδομένων</h2>
+      <p>Μπορείτε να διαγράψετε οριστικά τον λογαριασμό σας ανά πάσα στιγμή:</p>
+      <ul>
+        <li><strong>Μέσα από την εφαρμογή:</strong> <em>Προφίλ → Στοιχεία &amp; Λογαριασμός → Διαγραφή λογαριασμού</em> (με επιβεβαίωση κωδικού πρόσβασης).</li>
+        <li><strong>Μέσω ιστού (εκτός εφαρμογής):</strong> <a href="https://arouraiosjh.github.io/farmagram-legal/delete-account.html">https://arouraiosjh.github.io/farmagram-legal/delete-account.html</a></li>
+      </ul>
+
+      <h2>7. Προστασία ανηλίκων</h2>
+      <p>
+        Η εφαρμογή απευθύνεται σε ενήλικες επαγγελματίες και παραγωγούς (16+ ετών) και δεν συλλέγει εν γνώσει της δεδομένα παιδιών κάτω των 16 ετών.
+      </p>
+
+      <h2>8. Επικοινωνία</h2>
+      <div class="note">
+        Για ερωτήσεις σχετικά με τα προσωπικά σας δεδομένα, αιτήματα GDPR ή την πολιτική απορρήτου,
+        επικοινωνήστε στο: <strong>farmgram@proton.me</strong>
+      </div>
+    </section>
+
+    <!-- ENGLISH SECTION -->
+    <section data-lang-section="en">
+      <div class="meta">
+        App: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>) · Last updated: December 2026
+      </div>
+
+      <p>
+        This Privacy Policy explains what data the <strong>Farmgram</strong> application collects, stores, and processes,
+        why it is used, and what rights you have under GDPR and Google Play Store requirements.
+      </p>
+
+      <h2>1. Data We Collect</h2>
+      <ul>
+        <li>
+          <strong>Account &amp; profile information:</strong> Email address, encrypted password (managed via Supabase Auth), display name, role, selected prefecture, crop/activity sectors, plan status (<code>is_pro</code>, <code>founding_member</code>, <code>pro_until</code>), and — optionally if provided — contact phone, bio, and profile photo.
+        </li>
+        <li>
+          <strong>Community content &amp; reliability:</strong> Posts, photos, and comments in <em>Field Pulse</em>, <em>Producer Prices</em>, <em>Classifieds</em>, <em>Cooperatives</em>, and <em>Specialists</em>, along with confirmations, disputes, and your account <em>Reliability Score</em>.
+        </li>
+        <li>
+          <strong>Private messages, blocks &amp; moderation reports:</strong> Text messages and image attachments exchanged in <em>Messenger</em>, blocked user preferences, and abuse reports submitted to keep the community safe.
+        </li>
+        <li>
+          <strong>Producer Tools &amp; exports:</strong> Data you enter to manage your farm: <em>Parcels &amp; Cadastre</em> (coordinates, map polygons, acreage), <em>Spray Log</em>, <em>Farm Ledger</em> (income/expenses), and <em>Workforce Manager</em> (worker names, roles, and payments entered by you). You remain responsible as data controller for third-party worker records you store or export (CSV/PDF).
+        </li>
+        <li>
+          <strong>Business / Specialist promotion requests (B2B):</strong> Business or full name, specialty/category, prefecture, contact phone, and optional notes when submitting a listing inquiry in <em>Specialists</em>.
+        </li>
+        <li>
+          <strong>Device push notification token:</strong> When you opt into notifications, we store your device Push Token (Firebase Cloud Messaging) and alert preferences (frost, spray windows, target prices, subsidies, messages).
+        </li>
+        <li>
+          <strong>Location (GPS):</strong> Used optionally with your permission to detect your prefecture, measure parcels, find nearby agronomists/vets or cooperatives, and display local spray weather forecasts.
+        </li>
+        <li>
+          <strong>Camera &amp; Photos:</strong> Accessed only when you choose to take or upload a photo for your profile, field report, price entry, ad, or chat message.
+        </li>
+      </ul>
+
+      <h2>2. How We Use Data</h2>
+      <ul>
+        <li>To create, authenticate, sync across devices, and secure your account.</li>
+        <li>To operate app features (<em>Field Pulse</em>, <em>Prices</em>, <em>Ads</em>, <em>Subsidies</em>, <em>Cooperatives</em>, <em>Specialists</em>, <em>Messenger</em>, <em>Producer Tools</em>).</li>
+        <li>To deliver push notifications you have enabled.</li>
+        <li>To respond to B2B promotion inquiries and prevent fraud or abuse.</li>
+      </ul>
+
+      <h2>3. Storage, Local Data &amp; Retention</h2>
+      <p>
+        Data is synced over HTTPS/TLS with <strong>Supabase</strong>. Preferences, offline queue drafts, and user-initiated exports/backups (JSON/CSV/PDF) are stored locally on your device until deleted or uninstalled. Account data is retained while your account remains active.
+      </p>
+
+      <h2>4. Sharing &amp; Third-Party Services</h2>
+      <p>
+        <strong>We never sell or rent your personal data to third parties</strong> and do not use it for third-party advertising. To provide app functionality, we rely on:
+      </p>
+      <ul>
+        <li><strong>Supabase:</strong> Authentication, PostgreSQL database (with Row Level Security), and image storage.</li>
+        <li><strong>Google Firebase Cloud Messaging (FCM):</strong> Delivery of Android push notifications.</li>
+        <li><strong>Open-Meteo:</strong> Weather forecasts based on prefecture or coordinates.</li>
+        <li><strong>OpenStreetMap / Overpass API:</strong> Map tiles and lookup of public agronomist/vet locations.</li>
+        <li><strong>External links:</strong> Navigation (Google Maps) or official subsidy portals open in an external/in-app browser under each provider's own privacy terms.</li>
+      </ul>
+
+      <h2>5. Your Rights (GDPR) &amp; Permissions</h2>
+      <ul>
+        <li>You may update your information in <em>Profile → Account &amp; Details</em> and export your records via Backup / CSV / PDF tools.</li>
+        <li>You can revoke device permissions (Location, Camera, Notifications) anytime in Android Settings.</li>
+        <li>You have the right to access, rectify, restrict, port, and erase your personal data.</li>
+      </ul>
+
+      <h2>6. Account &amp; Data Deletion</h2>
+      <p>You can permanently delete your account at any time:</p>
+      <ul>
+        <li><strong>In the app:</strong> <em>Profile → Account &amp; Details → Delete account</em> (with password verification).</li>
+        <li><strong>Via web:</strong> <a href="https://arouraiosjh.github.io/farmagram-legal/delete-account.html?lang=en">https://arouraiosjh.github.io/farmagram-legal/delete-account.html</a></li>
+      </ul>
+
+      <h2>7. Children's Privacy</h2>
+      <p>
+        Farmgram is intended for adult producers and agricultural professionals (16+ years) and does not knowingly collect data from children under 16.
+      </p>
+
+      <h2>8. Contact</h2>
+      <div class="note">
+        For privacy questions, GDPR requests, or support, contact: <strong>farmgram@proton.me</strong>
+      </div>
+    </section>
   </main>
+
+  <script>
+    (function () {
+      const btnEl = document.getElementById("btnEl");
+      const btnEn = document.getElementById("btnEn");
+      function setLang(lang) {
+        const active = lang === "en" ? "en" : "el";
+        document.documentElement.setAttribute("data-active-lang", active);
+        document.documentElement.setAttribute("lang", active);
+        btnEl.classList.toggle("active", active === "el");
+        btnEn.classList.toggle("active", active === "en");
+      }
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "en") setLang("en");
+      btnEl.addEventListener("click", function () { setLang("el"); });
+      btnEn.addEventListener("click", function () { setLang("en"); });
+    })();
+  </script>
 </body>
 </html>

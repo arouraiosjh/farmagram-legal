@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Διαγραφή Λογαριασμού — Farmgram</title>
+  <title>Διαγραφή Λογαριασμού — Farmgram / Delete Account</title>
   <style>
     :root {
       --bg: #f4f7f4;
@@ -11,9 +11,10 @@
       --ink: #052e16;
       --muted: #475569;
       --border: #cbd5e1;
-      --accent: #052e16;
+      --accent: #166534;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
+      --pill-bg: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -33,9 +34,35 @@
       padding: 28px 24px;
       box-shadow: 0 10px 30px rgba(5, 46, 22, 0.06);
     }
-    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: var(--pill-bg);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    h1 { margin: 0; font-size: 1.48rem; }
     h2 { margin: 22px 0 8px; font-size: 1.05rem; }
-    p, li { color: var(--muted); font-size: 0.95rem; }
+    p, li { color: var(--muted); font-size: 0.94rem; }
     ul { padding-left: 20px; margin: 6px 0 14px; }
     .box {
       background: var(--bg);
@@ -50,6 +77,17 @@
       border-radius: 14px;
       padding: 16px;
       margin-top: 18px;
+    }
+    details {
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
     }
     label {
       display: block;
@@ -82,7 +120,6 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-ghost { background: #e2e8f0; color: var(--ink); }
     .status {
@@ -99,51 +136,85 @@
       border-radius: 6px;
       font-size: 0.85em;
     }
+    [data-lang-section="en"] { display: none; }
+    html[data-active-lang="en"] [data-lang-section="el"] { display: none; }
+    html[data-active-lang="en"] [data-lang-section="en"] { display: block; }
   </style>
 </head>
 <body>
   <main class="wrap">
-    <h1>Διαγραφή Λογαριασμού — Farmgram</h1>
-    <p>
-      Εφαρμογή: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>).
-      Μπορείτε να διαγράψετε τον λογαριασμό σας είτε απευθείας μέσα από την εφαρμογή
-      (<strong>Προφίλ → Διαγραφή λογαριασμού</strong>) είτε μέσω αυτής της σελίδας.
-    </p>
+    <div class="topbar">
+      <div>
+        <h1 data-lang-section="el">Διαγραφή Λογαριασμού — Farmgram</h1>
+        <h1 data-lang-section="en">Delete Account — Farmgram</h1>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" id="btnEl">ΕΛ</button>
+        <button type="button" class="lang-btn" id="btnEn">EN</button>
+      </div>
+    </div>
 
-    <h2>Τι διαγράφεται και τι τηρείται</h2>
-    <ul>
-      <li><strong>Διαγράφεται οριστικά:</strong> Ο λογαριασμός σύνδεσης (Auth user), τα στοιχεία προφίλ χρήστη και τα συνδεδεμένα δεδομένα λογαριασμού που διαγράφονται μέσω της διαδικασίας διαγραφής.</li>
-      <li><strong>Περιεχόμενο / συναλλαγές:</strong> Ορισμένα στοιχεία (όπως δημοσιεύσεις, αγγελίες ή υποχρεώσεις ασφάλειας/συμμόρφωσης) ενδέχεται να διαγράφονται ή να ανωνυμοποιούνται/διατηρούνται προσωρινά μόνο εφόσον απαιτείται από τεχνικούς ή νομοθετικούς λόγους.</li>
-      <li><strong>Χρόνος ολοκλήρωσης:</strong> Η διαγραφή λογαριασμού εκτελείται άμεσα μόλις επιβεβαιωθεί το αίτημα.</li>
-    </ul>
+    <div data-lang-section="el">
+      <p>
+        Εφαρμογή: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>).
+        Μπορείτε να διαγράψετε τον λογαριασμό σας είτε μέσα από την εφαρμογή
+        (<strong>Προφίλ → Στοιχεία &amp; Λογαριασμός → Διαγραφή λογαριασμού</strong>) είτε μέσω αυτής της σελίδας.
+      </p>
+      <h2>Τι διαγράφεται και τι τηρείται</h2>
+      <ul>
+        <li><strong>Διαγράφεται οριστικά:</strong> Ο λογαριασμός σύνδεσης (Auth user), τα στοιχεία προφίλ, τα push tokens ειδοποιήσεων και τα συνδεδεμένα ιδιωτικά δεδομένα λογαριασμού.</li>
+        <li><strong>Δημόσιες / νομικές υποχρεώσεις:</strong> Τυχόν στοιχεία που απαιτούνται από τεχνικούς ή νομοθετικούς λόγους διαγράφονται ή ανωνυμοποιούνται εντός του απολύτως αναγκαίου χρόνου.</li>
+        <li><strong>Χρόνος ολοκλήρωσης:</strong> Η διαγραφή εκτελείται άμεσα μόλις επιβεβαιωθεί το αίτημα.</li>
+      </ul>
+    </div>
+
+    <div data-lang-section="en">
+      <p>
+        App: <strong>Farmgram</strong> (<code>io.github.luminarysrc.farmagram</code>).
+        You can permanently delete your account inside the app
+        (<strong>Profile → Account &amp; Details → Delete account</strong>) or via this web page.
+      </p>
+      <h2>What Is Deleted</h2>
+      <ul>
+        <li><strong>Permanently deleted:</strong> Your authentication user, profile record, notification push tokens, and linked personal account data.</li>
+        <li><strong>Compliance / technical logs:</strong> Any items required for safety or legal compliance are removed or anonymized within the strictly required window.</li>
+        <li><strong>Completion time:</strong> Account deletion runs immediately once verified.</li>
+      </ul>
+    </div>
 
     <div class="box">
-      <h2>Άμεση διαγραφή λογαριασμού μέσω Supabase</h2>
-      <p>
-        Συμπληρώστε τα στοιχεία σύνδεσης του λογαριασμού σας για επαλήθευση κωδικού και οριστική διαγραφή
-        μέσω της συνάρτησης <code>delete_my_account</code>.
+      <h2 data-lang-section="el">Άμεση διαγραφή λογαριασμού</h2>
+      <h2 data-lang-section="en">Immediate Account Deletion</h2>
+      <p data-lang-section="el">
+        Συμπληρώστε email και κωδικό πρόσβασης για επαλήθευση και οριστική διαγραφή μέσω <code>delete_my_account</code>, ή πατήστε «Αίτημα μέσω email».
+      </p>
+      <p data-lang-section="en">
+        Enter your email and password to verify and permanently delete via <code>delete_my_account</code>, or use “Request via email”.
       </p>
 
-      <label for="sbUrl">Supabase Project URL (προαιρετικό αν έχει οριστεί στο script)</label>
-      <input id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+      <details id="advancedBox">
+        <summary data-lang-section="el">Ρυθμίσεις σύνδεσης Supabase (για διαχειριστή)</summary>
+        <summary data-lang-section="en">Supabase connection settings (optional)</summary>
+        <label for="sbUrl">Supabase Project URL</label>
+        <input id="sbUrl" type="url" placeholder="https://xxxxxxxxxxxx.supabase.co" />
+        <label for="sbKey">Supabase Anon Key</label>
+        <input id="sbKey" type="text" placeholder="eyJhbGciOi..." />
+      </details>
 
-      <label for="sbKey">Supabase Anon Key (προαιρετικό αν έχει οριστεί στο script)</label>
-      <input id="sbKey" type="text" placeholder="eyJhbGciOi..." />
-
-      <label for="userEmail">Email λογαριασμού</label>
+      <label for="userEmail" id="lblEmail">Email λογαριασμού</label>
       <input id="userEmail" type="email" autocomplete="email" placeholder="name@example.com" />
 
-      <label for="userPassword">Κωδικός πρόσβασης</label>
+      <label for="userPassword" id="lblPwd">Κωδικός πρόσβασης</label>
       <div class="row" style="gap: 8px; margin-bottom: 12px;">
-        <input id="userPassword" type="password" autocomplete="current-password" placeholder="Ο κωδικός σας" style="margin-bottom: 0; flex: 1;" />
+        <input id="userPassword" type="password" autocomplete="current-password" placeholder="••••••" style="margin-bottom: 0; flex: 1;" />
         <button type="button" class="btn-ghost" id="togglePwdBtn">Εμφάνιση</button>
       </div>
 
-      <label for="confirmPhrase">Γράψτε <code>ΔΙΑΓΡΑΦΗ</code> για επιβεβαίωση</label>
-      <input id="confirmPhrase" type="text" placeholder="ΔΙΑΓΡΑΦΗ" />
+      <label for="confirmPhrase" id="lblConfirm">Γράψτε <code>ΔΙΑΓΡΑΦΗ</code> (ή <code>DELETE</code>) για επιβεβαίωση</label>
+      <input id="confirmPhrase" type="text" placeholder="ΔΙΑΓΡΑΦΗ / DELETE" />
 
       <div class="danger-box">
-        <p style="margin: 0 0 10px; color: #7f1d1d; font-weight: 600;">
+        <p id="warnText" style="margin: 0 0 10px; color: #7f1d1d; font-weight: 600;">
           Προσοχή: Η διαγραφή λογαριασμού είναι οριστική και δεν μπορεί να αναιρεθεί.
         </p>
         <div class="row">
@@ -165,6 +236,7 @@
 
     const sbUrlInput = document.getElementById("sbUrl");
     const sbKeyInput = document.getElementById("sbKey");
+    const advancedBox = document.getElementById("advancedBox");
     const emailInput = document.getElementById("userEmail");
     const pwdInput = document.getElementById("userPassword");
     const confirmInput = document.getElementById("confirmPhrase");
@@ -172,21 +244,66 @@
     const deleteBtn = document.getElementById("deleteBtn");
     const mailtoBtn = document.getElementById("mailtoBtn");
     const statusMsg = document.getElementById("statusMsg");
+    const btnEl = document.getElementById("btnEl");
+    const btnEn = document.getElementById("btnEn");
+    const lblEmail = document.getElementById("lblEmail");
+    const lblPwd = document.getElementById("lblPwd");
+    const lblConfirm = document.getElementById("lblConfirm");
+    const warnText = document.getElementById("warnText");
 
     if (DEFAULT_SUPABASE_URL) sbUrlInput.value = DEFAULT_SUPABASE_URL;
     if (DEFAULT_SUPABASE_ANON_KEY) sbKeyInput.value = DEFAULT_SUPABASE_ANON_KEY;
+    if (DEFAULT_SUPABASE_URL && DEFAULT_SUPABASE_ANON_KEY && advancedBox) {
+      advancedBox.style.display = "none";
+    }
+
+    let currentLang = "el";
+    function setLang(lang) {
+      currentLang = lang === "en" ? "en" : "el";
+      document.documentElement.setAttribute("data-active-lang", currentLang);
+      document.documentElement.setAttribute("lang", currentLang);
+      btnEl.classList.toggle("active", currentLang === "el");
+      btnEn.classList.toggle("active", currentLang === "en");
+      if (currentLang === "en") {
+        lblEmail.textContent = "Account email";
+        lblPwd.textContent = "Password";
+        lblConfirm.innerHTML = "Type <code>DELETE</code> (or <code>ΔΙΑΓΡΑΦΗ</code>) to confirm";
+        warnText.textContent = "Warning: Account deletion is permanent and cannot be undone.";
+        deleteBtn.textContent = "Permanently delete account";
+        mailtoBtn.textContent = "Request via email";
+        togglePwdBtn.textContent = pwdInput.type === "password" ? "Show" : "Hide";
+      } else {
+        lblEmail.textContent = "Email λογαριασμού";
+        lblPwd.textContent = "Κωδικός πρόσβασης";
+        lblConfirm.innerHTML = "Γράψτε <code>ΔΙΑΓΡΑΦΗ</code> (ή <code>DELETE</code>) για επιβεβαίωση";
+        warnText.textContent = "Προσοχή: Η διαγραφή λογαριασμού είναι οριστική και δεν μπορεί να αναιρεθεί.";
+        deleteBtn.textContent = "Οριστική διαγραφή λογαριασμού";
+        mailtoBtn.textContent = "Αίτημα μέσω email";
+        togglePwdBtn.textContent = pwdInput.type === "password" ? "Εμφάνιση" : "Απόκρυψη";
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lang") === "en") setLang("en");
+    btnEl.addEventListener("click", () => setLang("el"));
+    btnEn.addEventListener("click", () => setLang("en"));
 
     togglePwdBtn.addEventListener("click", () => {
       const isPwd = pwdInput.type === "password";
       pwdInput.type = isPwd ? "text" : "password";
-      togglePwdBtn.textContent = isPwd ? "Απόκρυψη" : "Εμφάνιση";
+      togglePwdBtn.textContent =
+        currentLang === "en" ? (isPwd ? "Hide" : "Show") : isPwd ? "Απόκρυψη" : "Εμφάνιση";
     });
 
     mailtoBtn.addEventListener("click", () => {
       const email = emailInput.value.trim();
-      const subject = encodeURIComponent("Αίτημα Διαγραφής Λογαριασμού — Farmgram");
+      const subject = encodeURIComponent(
+        currentLang === "en" ? "Account Deletion Request — Farmgram" : "Αίτημα Διαγραφής Λογαριασμού — Farmgram"
+      );
       const body = encodeURIComponent(
-        `Παρακαλώ για τη διαγραφή του λογαριασμού μου στο Farmgram.\nEmail λογαριασμού: ${email || "[συμπληρώστε email]"}\n`
+        currentLang === "en"
+          ? `Please permanently delete my Farmgram account.\nAccount email: ${email || "[enter your email]"}\n`
+          : `Παρακαλώ για τη διαγραφή του λογαριασμού μου στο Farmgram.\nEmail λογαριασμού: ${email || "[συμπληρώστε email]"}\n`
       );
       window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
     });
@@ -196,36 +313,44 @@
       const key = (sbKeyInput.value || DEFAULT_SUPABASE_ANON_KEY).trim();
       const email = emailInput.value.trim();
       const password = pwdInput.value;
-      const phrase = confirmInput.value.trim();
+      const phrase = confirmInput.value.trim().toUpperCase();
 
       if (!url || !key) {
-        statusMsg.textContent = "Συμπλήρωσε το Supabase Project URL και το Anon Key (ή όρισέ τα στον κώδικα).";
+        statusMsg.textContent =
+          currentLang === "en"
+            ? "Please use the 'Request via email' button or fill in Supabase settings."
+            : "Χρησιμοποιήστε το κουμπί «Αίτημα μέσω email» ή συμπληρώστε τα στοιχεία Supabase.";
         return;
       }
       if (!email || !password) {
-        statusMsg.textContent = "Συμπλήρωσε email και κωδικό πρόσβασης.";
+        statusMsg.textContent =
+          currentLang === "en" ? "Enter email and password." : "Συμπλήρωσε email και κωδικό πρόσβασης.";
         return;
       }
-      if (phrase !== "ΔΙΑΓΡΑΦΗ") {
-        statusMsg.textContent = "Γράψε ακριβώς ΔΙΑΓΡΑΦΗ στο πεδίο επιβεβαίωσης.";
+      if (phrase !== "ΔΙΑΓΡΑΦΗ" && phrase !== "DELETE") {
+        statusMsg.textContent =
+          currentLang === "en"
+            ? "Type DELETE or ΔΙΑΓΡΑΦΗ in the confirmation field."
+            : "Γράψε ΔΙΑΓΡΑΦΗ ή DELETE στο πεδίο επιβεβαίωσης.";
         return;
       }
 
       deleteBtn.disabled = true;
-      statusMsg.textContent = "Γίνεται έλεγχος στοιχείων και διαγραφή...";
+      statusMsg.textContent =
+        currentLang === "en" ? "Verifying and deleting account..." : "Γίνεται έλεγχος στοιχείων και διαγραφή...";
 
       try {
         const supabase = createClient(url, key);
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
         if (signInError) {
-          statusMsg.textContent = `Αποτυχία σύνδεσης/επαλήθευσης: ${signInError.message}`;
+          statusMsg.textContent = `${currentLang === "en" ? "Sign-in failed" : "Αποτυχία σύνδεσης"}: ${signInError.message}`;
           deleteBtn.disabled = false;
           return;
         }
 
         const { error: rpcError } = await supabase.rpc("delete_my_account");
         if (rpcError) {
-          statusMsg.textContent = `Σφάλμα κατά τη διαγραφή: ${rpcError.message}`;
+          statusMsg.textContent = `${currentLang === "en" ? "Deletion failed" : "Σφάλμα διαγραφής"}: ${rpcError.message}`;
           deleteBtn.disabled = false;
           return;
         }
@@ -233,9 +358,12 @@
         await supabase.auth.signOut();
         pwdInput.value = "";
         confirmInput.value = "";
-        statusMsg.textContent = "Ο λογαριασμός σου διαγράφηκε οριστικά.";
+        statusMsg.textContent =
+          currentLang === "en"
+            ? "Your account has been permanently deleted."
+            : "Ο λογαριασμός σου διαγράφηκε οριστικά.";
       } catch (err) {
-        statusMsg.textContent = `Απροσδόκητο σφάλμα: ${err?.message || err}`;
+        statusMsg.textContent = `${currentLang === "en" ? "Unexpected error" : "Απροσδόκητο σφάλμα"}: ${err?.message || err}`;
       } finally {
         deleteBtn.disabled = false;
       }
