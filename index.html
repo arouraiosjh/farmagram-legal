@@ -284,6 +284,7 @@
           <span>Farm<span class="gram">gram</span></span>
         </a>
         <div class="nav-actions">
+          <a class="nav-link" href="https://app.farmgram.app/" data-lang-label="webapp">Άνοιγμα Web App</a>
           <a class="nav-link" href="./privacy.html" data-lang-label="privacy">Πολιτική Απορρήτου</a>
           <a class="nav-link" href="./delete-account.html" data-lang-label="delete">Διαγραφή Λογαριασμού</a>
           <div class="lang-switch" role="group" aria-label="Language">
@@ -302,11 +303,11 @@
               Δες τιμές αγοράς, δημοσίευσε αγγελίες, μοιράσου ανταποκρίσεις πεδίου (παγετός, χαλάζι, προσβολές) και οργάνωσε αγροτεμάχια, ψεκασμούς και εργατικό δυναμικό σε μία εφαρμογή.
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
-                Επικοινωνία · support@farmgram.app
+              <a class="btn btn-primary" href="https://app.farmgram.app/">
+                🌐 Άνοιγμα Farmgram Web
               </a>
-              <a class="btn btn-secondary" href="./privacy.html">
-                Πολιτική Απορρήτου
+              <a class="btn btn-secondary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
+                Επικοινωνία · support@farmgram.app
               </a>
             </div>
           </div>
@@ -318,11 +319,11 @@
               Track local market prices, post regional classifieds, share real-time field reports (frost, hail, pests), and manage GPS parcels, spray logs, and workforce in one Android app.
             </p>
             <div class="hero-ctas">
-              <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
-                Contact · support@farmgram.app
+              <a class="btn btn-primary" href="https://app.farmgram.app/">
+                🌐 Open Farmgram Web
               </a>
-              <a class="btn btn-secondary" href="./privacy.html">
-                Privacy Policy
+              <a class="btn btn-secondary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
+                Contact · support@farmgram.app
               </a>
             </div>
           </div>
@@ -330,8 +331,8 @@
 
         <div class="hero-icon-card">
           <img src="./icon-512x512.png" alt="Farmgram Android App" />
-          <small data-lang-section="el">Android App · Έκδοση Beta</small>
-          <small data-lang-section="en">Android App · Beta Release</small>
+          <small data-lang-section="el">Android Beta &amp; Web Social</small>
+          <small data-lang-section="en">Android Beta &amp; Web Social</small>
         </div>
       </div>
     </div>
@@ -448,10 +449,12 @@
       document.documentElement.lang = isEn ? "en" : "el";
       document.getElementById("btnEl").classList.toggle("active", !isEn);
       document.getElementById("btnEn").classList.toggle("active", isEn);
+      var w1 = document.querySelector('[data-lang-label="webapp"]');
       var p1 = document.querySelector('[data-lang-label="privacy"]');
       var d1 = document.querySelector('[data-lang-label="delete"]');
       var p2 = document.querySelector('[data-lang-label="privacyFooter"]');
       var d2 = document.querySelector('[data-lang-label="deleteFooter"]');
+      if (w1) w1.textContent = isEn ? "Open Web App" : "Άνοιγμα Web App";
       if (p1) p1.textContent = isEn ? "Privacy Policy" : "Πολιτική Απορρήτου";
       if (d1) d1.textContent = isEn ? "Delete Account" : "Διαγραφή Λογαριασμού";
       if (p2) p2.textContent = isEn ? "Privacy Policy" : "Πολιτική Απορρήτου";
