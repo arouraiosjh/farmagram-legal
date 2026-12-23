@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmgram — Η ελληνική αγροτική κοινότητα &amp; εργαλεία παραγωγού</title>
+  <meta name="description" content="Το Farmgram είναι η ελληνική αγροτική κοινότητα και εργαλειοθήκη παραγωγού: τιμές αγοράς, αγγελίες, ανταποκρίσεις πεδίου, κτηματολόγιο GPS, ψεκασμοί, εργατικό δυναμικό &amp; ειδικοί." />
+  <link rel="icon" type="image/png" href="./icon-512x512.png" />
+  <meta property="og:title" content="Farmgram — Αγροτική Κοινότητα &amp; Εργαλεία Παραγωγού" />
+  <meta property="og:description" content="Τιμές αγοράς, αγγελίες, ειδοποιήσεις παγετού/πεδίου, κτηματολόγιο GPS, ψεκασμοί και επαγγελματίες σε μία εφαρμογή." />
+  <meta property="og:image" content="https://farmgram.app/icon-512x512.png" />
+  <meta property="og:url" content="https://farmgram.app/" />
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --hero-a: #06371e;
+      --hero-b: #14532d;
+      --hero-c: #1e4620;
+      --card: #ffffff;
+      --ink: #052e16;
+      --muted: #475569;
+      --border: #d1ddd5;
+      --accent: #166534;
+      --orange: #ea580c;
+      --pill: #e2ebe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .hero {
+      background: linear-gradient(135deg, var(--hero-a), var(--hero-b) 55%, var(--hero-c));
+      color: #ffffff;
+      padding: 28px 20px 56px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    }
+    .brand span.gram { color: #fb923c; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+    .nav-link:hover { background: rgba(255, 255, 255, 0.12); }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 3px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #ffffff;
+      color: var(--hero-a);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(220px, 0.65fr);
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 740px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-badges, .hero-ctas { justify-content: center; }
+    }
+    .pill-tag {
+      display: inline-block;
+      background: rgba(251, 146, 60, 0.2);
+      border: 1px solid rgba(251, 146, 60, 0.48);
+      color: #ffedd5;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      color: rgba(236, 253, 245, 0.9);
+      font-size: 1.03rem;
+      max-width: 60ch;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 12px 20px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: var(--orange);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .hero-icon-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 28px;
+      padding: 26px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-icon-card img {
+      width: 128px;
+      height: 128px;
+      border-radius: 28px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
+    }
+    .hero-icon-card small {
+      color: rgba(236, 253, 245, 0.85);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    main { padding: 40px 20px 56px; }
+    .section-title {
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+    }
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(5, 46, 22, 0.04);
+    }
+    .card .icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+    .banner {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fff7ed, #ecfdf5);
+      border: 1px solid #fed7aa;
+      border-radius: 22px;
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .banner h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: #9a3412;
+    }
+    .banner p {
+      margin: 0;
+      color: #334155;
+      font-size: 0.93rem;
+      max-width: 62ch;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 20px 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+    [data-lang-section="en"] { display: none; }
+    body.en [data-lang-section="el"] { display: none; }
+    body.en [data-lang-section="en"] { display: block; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="./">
+          <img src="./icon-512x512.png" alt="Farmgram logo" />
+          <span>Farm<span class="gram">gram</span></span>
+        </a>
+        <div class="nav-actions">
+          <a class="nav-link" href="./privacy.html" data-lang-label="privacy">Πολιτική Απορρήτου</a>
+          <a class="nav-link" href="./delete-account.html" data-lang-label="delete">Διαγραφή Λογαριασμού</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" class="lang-btn active" id="btnEl" onclick="setLang('el')">ΕΛ</button>
+            <button type="button" class="lang-btn" id="btnEn" onclick="setLang('en')">EN</button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div>
+          <div data-lang-section="el">
+            <span class="pill-tag">🎁 Πλήρες Pro Δωρεάν · Για τους πρώτους χρήστες</span>
+            <h1>Η ελληνική αγροτική κοινότητα &amp; εργαλεία παραγωγού στην τσέπη σου</h1>
+            <p>
+              Δες τιμές αγοράς, δημοσίευσε αγγελίες, μοιράσου ανταποκρίσεις πεδίου (παγετός, χαλάζι, προσβολές) και οργάνωσε αγροτεμάχια, ψεκασμούς και εργατικό δυναμικό σε μία εφαρμογή.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
+                Επικοινωνία · support@farmgram.app
+              </a>
+              <a class="btn btn-secondary" href="./privacy.html">
+                Πολιτική Απορρήτου
+              </a>
+            </div>
+          </div>
+
+          <div data-lang-section="en">
+            <span class="pill-tag">🎁 Full Pro Free · For Early Producers</span>
+            <h1>The Greek agricultural community &amp; farm toolbox in your pocket</h1>
+            <p>
+              Track local market prices, post regional classifieds, share real-time field reports (frost, hail, pests), and manage GPS parcels, spray logs, and workforce in one Android app.
+            </p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Farmgram%20Beta%20Access">
+                Contact · support@farmgram.app
+              </a>
+              <a class="btn btn-secondary" href="./privacy.html">
+                Privacy Policy
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-icon-card">
+          <img src="./icon-512x512.png" alt="Farmgram Android App" />
+          <small data-lang-section="el">Android App · Έκδοση Beta</small>
+          <small data-lang-section="en">Android App · Beta Release</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div data-lang-section="el">
+        <h2 class="section-title">Τι προσφέρει το Farmgram</h2>
+        <p class="section-sub">Σχεδιασμένο για αγρότες, κτηνοτρόφους, μελισσοκόμους, γεωπόνους, κτηνιάτρους και συνεταιρισμούς στην Ελλάδα.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">🌦️</span>
+            <h3>Ανταποκρίσεις Πεδίου &amp; Καιρός</h3>
+            <p>Ενημερώσεις σε πραγματικό χρόνο για παγετό, χαλάζι, προσβολές και κατάλληλο παράθυρο ψεκασμού ανά νομό.</p>
+          </article>
+          <article class="card">
+            <span class="icon">💶</span>
+            <h3>Τιμές Αγοράς &amp; Watchlist</h3>
+            <p>Τοπικές τιμές ελιάς, σιτηρών, γάλακτος, μελιού και ζωικού κεφαλαίου με σύγκριση πανελλαδικού μέσου όρου.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🤝</span>
+            <h3>Αγγελίες &amp; Messenger</h3>
+            <p>Αγοραπωλησίες αγροτικών προϊόντων, ζώων και μηχανημάτων ανά περιοχή με άμεση ιδιωτική επικοινωνία.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🗺️</span>
+            <h3>Κτηματολόγιο &amp; Αγροτεμάχια</h3>
+            <p>Αποθήκευση ΚΑΕΚ, μέτρηση πολυγώνων με GPS &amp; δορυφορικό χάρτη και πρόγνωση καιρού για κάθε χωράφι.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🧪</span>
+            <h3>Ψεκασμοί, Εργατικό &amp; Οικονομικά</h3>
+            <p>Ημερολόγιο ψεκασμών, κατάλογος εργατών και μεροκάματων, οικονομικό βιβλίο εσόδων-εξόδων και εξαγωγή CSV/PDF.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🩺</span>
+            <h3>Ειδικοί, Συνεταιρισμοί &amp; Επιδοτήσεις</h3>
+            <p>Χάρτης με γεωπόνους, κτηνιάτρους, γεωργικά καταστήματα, αγροτικούς συνεταιρισμούς και προθεσμίες ΟΣΔΕ.</p>
+          </article>
+        </div>
+
+        <div class="banner">
+          <div>
+            <h2>Γεωπόνος, Κτηνίατρος ή Γεωργικό Κατάστημα;</h2>
+            <p>Ζήτησε δωρεάν καταχώριση τον 1ο μήνα στον χάρτη &amp; τη λίστα του νομού σου, ή προτεινόμενη προβολή από τον 2ο μήνα.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Προβολή%20Επαγγελματία%20Farmgram">Επικοινωνία B2B</a>
+        </div>
+      </div>
+
+      <div data-lang-section="en">
+        <h2 class="section-title">What Farmgram offers</h2>
+        <p class="section-sub">Built for farmers, livestock producers, beekeepers, agronomists, vets, and agricultural cooperatives across Greece.</p>
+        <div class="grid">
+          <article class="card">
+            <span class="icon">🌦️</span>
+            <h3>Field Pulse &amp; Spray Weather</h3>
+            <p>Real-time local updates on frost, hail, crop pests, and local spray window weather forecasts.</p>
+          </article>
+          <article class="card">
+            <span class="icon">💶</span>
+            <h3>Market Prices &amp; Watchlist</h3>
+            <p>Compare regional olive, grain, dairy, honey, and livestock prices against national averages with smart target alerts.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🤝</span>
+            <h3>Classifieds &amp; Member Messenger</h3>
+            <p>Buy and sell crops, livestock, supplies, and machinery by prefecture with built-in private chat.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🗺️</span>
+            <h3>Parcels &amp; GPS Cadastre</h3>
+            <p>Save KAEK IDs, measure parcel polygons on satellite maps, and track weather per field.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🧪</span>
+            <h3>Spray Log, Workforce &amp; Ledger</h3>
+            <p>Track applications &amp; PHI, worker wages, farm income/expenses, and export CSV/PDF reports.</p>
+          </article>
+          <article class="card">
+            <span class="icon">🩺</span>
+            <h3>Specialists, Co-ops &amp; Subsidies</h3>
+            <p>Interactive directory of agronomists, vets, agro stores, cooperatives, and subsidy deadlines.</p>
+          </article>
+        </div>
+
+        <div class="banner">
+          <div>
+            <h2>Agronomist, Vet, or Agro Supply Store?</h2>
+            <p>Get listed 1st month free on your prefecture directory and map, or request featured placement from month 2.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:support@farmgram.app?subject=Farmgram%20B2B%20Partner%20Inquiry">B2B Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Farmgram · <a href="mailto:support@farmgram.app">support@farmgram.app</a></span>
+      <div class="footer-links">
+        <a href="./privacy.html" data-lang-label="privacyFooter">Πολιτική Απορρήτου</a>
+        <a href="./delete-account.html" data-lang-label="deleteFooter">Διαγραφή Λογαριασμού</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      var isEn = lang === "en";
+      document.body.classList.toggle("en", isEn);
+      document.documentElement.lang = isEn ? "en" : "el";
+      document.getElementById("btnEl").classList.toggle("active", !isEn);
+      document.getElementById("btnEn").classList.toggle("active", isEn);
+      var p1 = document.querySelector('[data-lang-label="privacy"]');
+      var d1 = document.querySelector('[data-lang-label="delete"]');
+      var p2 = document.querySelector('[data-lang-label="privacyFooter"]');
+      var d2 = document.querySelector('[data-lang-label="deleteFooter"]');
+      if (p1) p1.textContent = isEn ? "Privacy Policy" : "Πολιτική Απορρήτου";
+      if (d1) d1.textContent = isEn ? "Delete Account" : "Διαγραφή Λογαριασμού";
+      if (p2) p2.textContent = isEn ? "Privacy Policy" : "Πολιτική Απορρήτου";
+      if (d2) d2.textContent = isEn ? "Delete Account" : "Διαγραφή Λογαριασμού";
+    }
+  </script>
+</body>
+</html>
